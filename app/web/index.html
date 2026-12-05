@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Assistant AI</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/dashboard.js" defer></script>
+</head>
+<body data-api="__API_PREFIX__">
+  <header><div class="frame"><strong>Cyber Assistant AI</strong><a href="docs">Documentação da API</a></div></header>
+  <main class="frame">
+    <h1>Triagem de chamados</h1>
+    <div class="layout">
+      <section class="panel">
+        <h2>Novo chamado</h2>
+        <form id="new-ticket">
+          <label for="message">Mensagem do cliente</label>
+          <textarea id="message" name="message" minlength="5" maxlength="5000" rows="6" required placeholder="Ex.: Fui cobrado duas vezes pela assinatura."></textarea>
+          <div class="actions">
+            <button type="submit" name="action" value="save">Registrar chamado</button>
+            <button type="submit" name="action" value="preview" class="secondary">Prévia</button>
+          </div>
+          <p id="submit-feedback" role="status"></p>
+          <div id="preview" hidden></div>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="section-head"><h2>Fila de atendimento</h2><button id="refresh" class="secondary">Atualizar</button></div>
+        <p id="queue-feedback" role="status"></p>
+        <ul id="queue"></ul>
+        <nav class="actions" aria-label="Paginação">
+          <button id="previous" class="secondary" disabled>Anterior</button>
+          <button id="next" class="secondary" disabled>Próxima</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
