@@ -1,0 +1,21 @@
+name: Import prepared source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Import source package
+        run: |
+          set -eu
+          tmp=$(mktemp -d)
+          unzip -q cyber-assistant-ai-publicacao.zip -d "$tmp"
+          rm -rf "$tmp/cyber-assistant-ai/.github"
+          cp -a "$tmp/cyber-assistant-ai/." .
+          git rm cyber-assistant-ai-publicacao.zip
+          git add --all
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import Cyber Assistant AI source'
+          git push origin HEAD:main
