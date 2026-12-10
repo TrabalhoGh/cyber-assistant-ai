@@ -4,6 +4,18 @@ O Cyber Assistant AI ajuda equipes de suporte a triar chamados escritos em portu
 
 [Painel no Render](https://cyber-assistant-ai.onrender.com/dashboard) · [Saúde do serviço](https://cyber-assistant-ai.onrender.com/health) · [GitHub Actions](https://github.com/TrabalhoGh/cyber-assistant-ai/actions)
 
+## Uma triagem em ação
+
+> **Mensagem de exemplo:** “Fui cobrado duas vezes pela assinatura.”
+
+| O que o painel sugere | O que o atendente faz |
+| --- | --- |
+| Categoria **Financeiro**, prioridade **Alta** e sentimento **Negativo** | Confere se a leitura da mensagem faz sentido. |
+| Rascunho de resposta e sinalização para revisão | Ajusta a resposta e decide se registra o chamado. |
+| Status **Pendente de revisão** ao registrar | Abre o chamado na fila e acompanha a resolução. |
+
+[Seguir o roteiro de demonstração](#demonstração) · [Executar localmente](#executar-no-windows) · [Ver a arquitetura](#arquitetura-e-decisões-técnicas)
+
 ## Demonstração
 
 Use um chamado fictício: **“Fui cobrado duas vezes pela assinatura.”** Com o classificador local, a prévia indica categoria financeira, prioridade alta, sentimento negativo e necessidade de revisão humana. A prévia não cria um registro.
